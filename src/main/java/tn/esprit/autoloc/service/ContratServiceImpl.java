@@ -21,14 +21,12 @@ public class ContratServiceImpl implements ContratService {
     }
 
     @Override
-    @Transactional(readOnly = true)
     public Contrat getById(Long id) {
         return contratRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Contrat introuvable avec l'id : " + id));
     }
 
     @Override
-    @Transactional(readOnly = true)
     public List<Contrat> getAll() {
         return contratRepository.findAll();
     }

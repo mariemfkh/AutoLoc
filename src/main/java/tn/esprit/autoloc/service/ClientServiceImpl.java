@@ -9,7 +9,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
 @Service
-@Transactional
 @AllArgsConstructor
 public class ClientServiceImpl implements ClientService {
 
@@ -21,14 +20,14 @@ public class ClientServiceImpl implements ClientService {
     }
 
     @Override
-    @Transactional(readOnly = true)
+
     public Client getById(Long id) {
         return clientRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Client introuvable avec l'id : " + id));
     }
 
     @Override
-    @Transactional(readOnly = true)
+
     public List<Client> getAll() {
         return clientRepository.findAll();
     }
