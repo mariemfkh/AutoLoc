@@ -6,8 +6,10 @@ import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 import tn.esprit.autoloc.entities.Vehicule;
+import tn.esprit.autoloc.entities.enums.StatutVehicule;
 import tn.esprit.autoloc.repository.VehiculeRepository;
 
+import java.math.BigDecimal;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
@@ -57,6 +59,45 @@ public class VehiculeServiceImpl implements VehiculeService {
         }
         vehiculeRepository.deleteById(id);
     }
+
+    // ===================== Atelier Keyword =====================
+
+    // Scénario 1
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherParMarque(String marque) {
+        return vehiculeRepository.findByMarque(marque);
+    }
+
+    // Scénario 5
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherMarqueContenant(String chaine) {
+        return vehiculeRepository.findByMarqueContainingIgnoreCase(chaine);
+    }
+
+    // Scénario 8
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherTarifSuperieurA(BigDecimal tarif) {
+        return vehiculeRepository.findByTarifJournalierGreaterThan(tarif);
+    }
+
+    // Scénario 11
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherParMarqueEtStatut(String marque, StatutVehicule statut) {
+        return vehiculeRepository.findByMarqueAndStatut(marque, statut);
+    }
+
+    // Scénario 17
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> rechercherDisponiblesTriesParTarif() {
+        return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
+    }
+
+    // ===================== Tâches planifiées =====================
 
     @Scheduled(initialDelay = 5000, fixedRate = 60000)
     @Transactional(readOnly = true)

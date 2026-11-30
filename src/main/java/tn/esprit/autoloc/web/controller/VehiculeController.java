@@ -1,7 +1,9 @@
 package tn.esprit.autoloc.web.controller;
 
 import tn.esprit.autoloc.entities.Vehicule;
+import tn.esprit.autoloc.entities.enums.StatutVehicule;
 import tn.esprit.autoloc.service.VehiculeService;
+import java.math.BigDecimal;
 import java.util.List;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -41,5 +43,40 @@ public class VehiculeController {
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         vehiculeService.delete(id);
         return ResponseEntity.noContent().build();
+    }
+
+    // ===================== Atelier Keyword =====================
+
+    // Scénario 1
+    @GetMapping("/search/marque")
+    public ResponseEntity<List<Vehicule>> parMarque(@RequestParam String marque) {
+        return ResponseEntity.ok(vehiculeService.rechercherParMarque(marque));
+    }
+
+    // Scénario 5
+    @GetMapping("/search/marque-contient")
+    public ResponseEntity<List<Vehicule>> marqueContient(@RequestParam String chaine) {
+        return ResponseEntity.ok(vehiculeService.rechercherMarqueContenant(chaine));
+    }
+
+    // Scénario 8
+    @GetMapping("/search/tarif-superieur")
+    public ResponseEntity<List<Vehicule>> tarifSuperieur(
+            @RequestParam(defaultValue = "100") BigDecimal tarif) {
+        return ResponseEntity.ok(vehiculeService.rechercherTarifSuperieurA(tarif));
+    }
+
+    // Scénario 11
+    @GetMapping("/search/marque-statut")
+    public ResponseEntity<List<Vehicule>> marqueEtStatut(
+            @RequestParam String marque,
+            @RequestParam(defaultValue = "DISPONIBLE") StatutVehicule statut) {
+        return ResponseEntity.ok(vehiculeService.rechercherParMarqueEtStatut(marque, statut));
+    }
+
+    // Scénario 17
+    @GetMapping("/search/disponibles-tries")
+    public ResponseEntity<List<Vehicule>> disponiblesTries() {
+        return ResponseEntity.ok(vehiculeService.rechercherDisponiblesTriesParTarif());
     }
 }
