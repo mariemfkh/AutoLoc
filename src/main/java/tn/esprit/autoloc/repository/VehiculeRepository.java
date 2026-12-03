@@ -8,6 +8,8 @@ import org.springframework.stereotype.Repository;
 
 import tn.esprit.autoloc.entities.Vehicule;
 import tn.esprit.autoloc.entities.enums.StatutVehicule;
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.query.Param;
 
 @Repository
 public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
@@ -26,4 +28,6 @@ public interface VehiculeRepository extends JpaRepository<Vehicule, Long> {
 
     // Scénario 17 : par statut, trié par tarif croissant
     List<Vehicule> findByStatutOrderByTarifJournalierAsc(StatutVehicule statut);
+    @Query("SELECT v FROM Vehicule v JOIN v.agence a WHERE a.idAgence = :idAgence")
+    List<Vehicule> getVehiculesByAgence(@Param("idAgence") Long idAgence);
 }

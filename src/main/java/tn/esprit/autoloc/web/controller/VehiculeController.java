@@ -79,4 +79,8 @@ public class VehiculeController {
     public ResponseEntity<List<Vehicule>> disponiblesTries() {
         return ResponseEntity.ok(vehiculeService.rechercherDisponiblesTriesParTarif());
     }
+    @GetMapping("/search/agence/{idAgence}")
+    public ResponseEntity<List<Vehicule>> getVehiculesByAgence(@PathVariable Long idAgence) {
+        return ResponseEntity.ok(vehiculeService.getVehiculesByAgence(idAgence));
+    }
 }

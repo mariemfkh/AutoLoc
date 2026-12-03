@@ -96,6 +96,11 @@ public class VehiculeServiceImpl implements VehiculeService {
     public List<Vehicule> rechercherDisponiblesTriesParTarif() {
         return vehiculeRepository.findByStatutOrderByTarifJournalierAsc(StatutVehicule.DISPONIBLE);
     }
+    @Override
+    @Transactional(readOnly = true)
+    public List<Vehicule> getVehiculesByAgence(Long idAgence) {
+        return vehiculeRepository.getVehiculesByAgence(idAgence);
+    }
 
     // ===================== Tâches planifiées =====================
 
