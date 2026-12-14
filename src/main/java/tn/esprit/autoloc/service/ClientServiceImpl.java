@@ -1,44 +1,39 @@
 package tn.esprit.autoloc.service;
 
 import lombok.AllArgsConstructor;
-import tn.esprit.autoloc.entities.Client;
-import tn.esprit.autoloc.repository.ClientRepository;
-import tn.esprit.autoloc.service.ClientService;
-import java.util.List;
 import org.springframework.stereotype.Service;
-import org.springframework.transaction.annotation.Transactional;
+import tn.esprit.autoloc.dto.ClientRequestDto;
+import tn.esprit.autoloc.dto.ClientResponseDto;
+import tn.esprit.autoloc.entities.Client;
+import tn.esprit.autoloc.mapper.ClientMapper;
+import tn.esprit.autoloc.repository.ClientRepository;
+
+import java.util.List;
 
 @Service
 @AllArgsConstructor
 public class ClientServiceImpl implements ClientService {
 
     private final ClientRepository clientRepository;
+    private final ClientMapper clientMapper;
 
     @Override
-    public Client create(Client client) {
-        return clientRepository.save(client);
+    public ClientResponseDto create(ClientRequestDto clientRequestDto) {
+        Client client = clientMapper.toEntity(clientRequestDto);   // DTO -> Entite
+        Client saved = clientRepository.save(client);
+        return clientMapper.toResponseDto(saved);                  // Entite -> DTO
     }
 
     @Override
-
-    public Client getById(Long id) {
-        return clientRepository.findById(id)
+    public ClientResponseDto getById(Long id) {
+        Client client = clientRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Client introuvable avec l'id : " + id));
+        return clientMapper.toResponseDto(client);
     }
 
     @Override
-
-    public List<Client> getAll() {
-        return clientRepository.findAll();
-    }
-
-    @Override
-    public Client update(Long id, Client client) {
-        if (!clientRepository.existsById(id)) {
-            throw new RuntimeException("Client introuvable avec l'id : " + id);
-        }
-        client.setIdClient(id);
-        return clientRepository.save(client);
+    public List<ClientResponseDto> getAll() {
+        return clientMapper.toResponseDtoList(clientRepository.findAll());
     }
 
     @Override
@@ -49,4 +44,3 @@ public class ClientServiceImpl implements ClientService {
         clientRepository.deleteById(id);
     }
 }
-

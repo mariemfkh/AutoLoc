@@ -26,13 +26,16 @@ public class Client {
     @Column(nullable = false, length = 50)
     private String prenom;
 
-    @Column(nullable = false, unique = true, length = 100)
+    // Facultatif (Scenario 1 : ajout d'un client sans email)
+    @Column(unique = true, length = 100)
     private String email;
 
-    @Column(nullable = false, length = 20)
+    // Facultatif (Scenario 1 : ajout d'un client sans telephone)
+    @Column(length = 20)
     private String telephone;
 
-    @Column(nullable = false, unique = true, length = 30)
+    // Non transmis par ClientRequestDto : renseigne plus tard (ex. lors de la reservation)
+    @Column(unique = true, length = 30)
     private String numPermis;
 
     @Column(nullable = false)
